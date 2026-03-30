@@ -1,0 +1,188 @@
+--- Task 1: nodeName Pod ---
+NAME            READY   STATUS              RESTARTS   AGE   IP       NODE       NOMINATED NODE   READINESS GATES
+static-pinned   0/1     ContainerCreating   0          43s   <none>   minikube   <none>           <none>
+
+--- Task 2: NodeSelector & Pending Status ---
+NAME            READY   STATUS    RESTARTS   AGE   IP             NODE       NOMINATED NODE   READINESS GATES
+selector-demo   1/1     Running   0          80s   10.244.0.137   minikube   <none>           <none>
+NAME               READY   STATUS    RESTARTS   AGE
+pending-selector   0/1     Pending   0          36s
+
+--- Task 3: NoExecute Eviction Proof ---
+Error from server (NotFound): pods "evict-me" not found
+LAST SEEN   TYPE      REASON                    OBJECT                                    MESSAGE
+4m48s       Warning   FailedScheduling          pod/admin-c77f68944-9ftgc                 0/1 nodes are available: 1 node(s) had untolerated taint {evict: now}. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+10m         Normal    SandboxChanged            pod/admin-c77f68944-rjqxg                 Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/admin-c77f68944-rjqxg                 Pulling image "hashicorp/http-echo"
+10m         Normal    Pulled                    pod/admin-c77f68944-rjqxg                 Successfully pulled image "hashicorp/http-echo" in 17.188s (17.188s including waiting). Image size: 8792142 bytes.
+10m         Normal    Created                   pod/admin-c77f68944-rjqxg                 Created container: admin
+10m         Normal    Started                   pod/admin-c77f68944-rjqxg                 Started container admin
+4m51s       Normal    TaintManagerEviction      pod/admin-c77f68944-rjqxg                 Marking for deletion Pod default/admin-c77f68944-rjqxg
+4m48s       Normal    Killing                   pod/admin-c77f68944-rjqxg                 Stopping container admin
+4m48s       Normal    SuccessfulCreate          replicaset/admin-c77f68944                Created pod: admin-c77f68944-9ftgc
+4m48s       Warning   FailedScheduling          pod/api-59c768db8f-62j2b                  0/1 nodes are available: 1 node(s) had untolerated taint {evict: now}. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+10m         Normal    SandboxChanged            pod/api-59c768db8f-fr6tv                  Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/api-59c768db8f-fr6tv                  Pulling image "hashicorp/http-echo"
+6m58s       Normal    Pulled                    pod/api-59c768db8f-fr6tv                  Successfully pulled image "hashicorp/http-echo" in 1.685s (3m31.55s including waiting). Image size: 8792142 bytes.
+6m58s       Normal    Created                   pod/api-59c768db8f-fr6tv                  Created container: api
+6m58s       Normal    Started                   pod/api-59c768db8f-fr6tv                  Started container api
+4m51s       Normal    TaintManagerEviction      pod/api-59c768db8f-fr6tv                  Marking for deletion Pod default/api-59c768db8f-fr6tv
+4m48s       Normal    Killing                   pod/api-59c768db8f-fr6tv                  Stopping container api
+4m48s       Normal    SuccessfulCreate          replicaset/api-59c768db8f                 Created pod: api-59c768db8f-62j2b
+14d         Normal    Pulling                   pod/db-pod                                Pulling image "busybox"
+14d         Normal    Created                   pod/db-pod                                Created container: db-container
+14d         Normal    Started                   pod/db-pod                                Started container db-container
+14d         Normal    Pulled                    pod/db-pod                                Successfully pulled image "busybox" in 1.792s (1.792s including waiting). Image size: 4425286 bytes.
+10m         Normal    SandboxChanged            pod/db-pod                                Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/db-pod                                Pulling image "busybox"
+6m48s       Normal    Pulled                    pod/db-pod                                Successfully pulled image "busybox" in 1.618s (3m41.457s including waiting). Image size: 4421262 bytes.
+6m48s       Normal    Created                   pod/db-pod                                Created container: db-container
+6m48s       Normal    Started                   pod/db-pod                                Started container db-container
+4m51s       Normal    TaintManagerEviction      pod/db-pod                                Marking for deletion Pod default/db-pod
+4m48s       Normal    Killing                   pod/db-pod                                Stopping container db-container
+14d         Normal    Pulling                   pod/env-pod                               Pulling image "busybox"
+14d         Normal    Created                   pod/env-pod                               Created container: env-container
+14d         Normal    Started                   pod/env-pod                               Started container env-container
+14d         Normal    Pulled                    pod/env-pod                               Successfully pulled image "busybox" in 1.806s (1.806s including waiting). Image size: 4425286 bytes.
+10m         Normal    SandboxChanged            pod/env-pod                               Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/env-pod                               Pulling image "busybox"
+6m53s       Normal    Pulled                    pod/env-pod                               Successfully pulled image "busybox" in 1.632s (3m36.434s including waiting). Image size: 4421262 bytes.
+6m53s       Normal    Created                   pod/env-pod                               Created container: env-container
+6m53s       Normal    Started                   pod/env-pod                               Started container env-container
+4m51s       Normal    TaintManagerEviction      pod/env-pod                               Marking for deletion Pod default/env-pod
+4m48s       Normal    Killing                   pod/env-pod                               Stopping container env-container
+5m1s        Normal    Scheduled                 pod/evict-me                              Successfully assigned default/evict-me to minikube
+5m          Normal    Pulling                   pod/evict-me                              Pulling image "nginx"
+4m59s       Normal    Pulled                    pod/evict-me                              Successfully pulled image "nginx" in 1.774s (1.774s including waiting). Image size: 160931444 bytes.
+4m59s       Normal    Created                   pod/evict-me                              Created container: evict-me
+4m59s       Normal    Started                   pod/evict-me                              Started container evict-me
+4m51s       Normal    TaintManagerEviction      pod/evict-me                              Marking for deletion Pod default/evict-me
+4m49s       Normal    Killing                   pod/evict-me                              Stopping container evict-me
+14d         Normal    Pulling                   pod/fullapp-pod                           Pulling image "busybox"
+14d         Normal    Created                   pod/fullapp-pod                           Created container: fullapp-container
+14d         Normal    Started                   pod/fullapp-pod                           Started container fullapp-container
+14d         Normal    Pulled                    pod/fullapp-pod                           Successfully pulled image "busybox" in 1.807s (1.807s including waiting). Image size: 4425286 bytes.
+10m         Normal    SandboxChanged            pod/fullapp-pod                           Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/fullapp-pod                           Pulling image "busybox"
+7m2s        Normal    Pulled                    pod/fullapp-pod                           Successfully pulled image "busybox" in 1.689s (3m28.147s including waiting). Image size: 4421262 bytes.
+7m2s        Normal    Created                   pod/fullapp-pod                           Created container: fullapp-container
+7m2s        Normal    Started                   pod/fullapp-pod                           Started container fullapp-container
+4m51s       Normal    TaintManagerEviction      pod/fullapp-pod                           Marking for deletion Pod default/fullapp-pod
+4m48s       Normal    Killing                   pod/fullapp-pod                           Stopping container fullapp-container
+9m28s       Normal    Sync                      ingress/ingress-with-default              Scheduled for sync
+10m         Normal    Starting                  node/minikube                             Starting kubelet.
+10m         Normal    NodeHasSufficientMemory   node/minikube                             Node minikube status is now: NodeHasSufficientMemory
+10m         Normal    NodeHasNoDiskPressure     node/minikube                             Node minikube status is now: NodeHasNoDiskPressure
+10m         Normal    NodeHasSufficientPID      node/minikube                             Node minikube status is now: NodeHasSufficientPID
+10m         Normal    NodeAllocatableEnforced   node/minikube                             Updated Node Allocatable limit across pods
+10m         Warning   Rebooted                  node/minikube                             Node minikube has been rebooted, boot id: 36dcf496-fc06-475a-bcf4-97869751c0ee
+10m         Normal    Starting                  node/minikube                             
+10m         Normal    RegisteredNode            node/minikube                             Node minikube event: Registered Node minikube in Controller
+5m51s       Warning   FailedScheduling          pod/no-tol                                0/1 nodes are available: 1 node(s) had untolerated taint {test: true}. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+5m10s       Normal    Scheduled                 pod/no-tol                                Successfully assigned default/no-tol to minikube
+5m10s       Normal    Pulling                   pod/no-tol                                Pulling image "nginx"
+5m8s        Normal    Pulled                    pod/no-tol                                Successfully pulled image "nginx" in 1.792s (1.792s including waiting). Image size: 160931444 bytes.
+5m8s        Normal    Created                   pod/no-tol                                Created container: no-tol
+5m8s        Normal    Started                   pod/no-tol                                Started container no-tol
+4m51s       Normal    TaintManagerEviction      pod/no-tol                                Marking for deletion Pod default/no-tol
+4m49s       Normal    Killing                   pod/no-tol                                Stopping container no-tol
+5m10s       Warning   FailedScheduling          pod/pending-selector                      0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+6m1s        Warning   FailedScheduling          pod/pending-selector                      0/1 nodes are available: 1 node(s) had untolerated taint {test: true}. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+4m51s       Warning   FailedScheduling          pod/pending-selector                      0/1 nodes are available: 1 node(s) had untolerated taint {evict: now}. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+14d         Normal    Pulling                   pod/selective-pod                         Pulling image "busybox"
+14d         Normal    Created                   pod/selective-pod                         Created container: selective-container
+14d         Normal    Started                   pod/selective-pod                         Started container selective-container
+14d         Normal    Pulled                    pod/selective-pod                         Successfully pulled image "busybox" in 1.799s (1.799s including waiting). Image size: 4425286 bytes.
+10m         Normal    SandboxChanged            pod/selective-pod                         Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/selective-pod                         Pulling image "busybox"
+7m8s        Normal    Pulled                    pod/selective-pod                         Successfully pulled image "busybox" in 7.056s (3m22.376s including waiting). Image size: 4421262 bytes.
+7m8s        Normal    Created                   pod/selective-pod                         Created container: selective-container
+7m8s        Normal    Started                   pod/selective-pod                         Started container selective-container
+4m51s       Normal    TaintManagerEviction      pod/selective-pod                         Marking for deletion Pod default/selective-pod
+4m48s       Normal    Killing                   pod/selective-pod                         Stopping container selective-container
+7m47s       Normal    Scheduled                 pod/selector-demo                         Successfully assigned default/selector-demo to minikube
+7m47s       Normal    Pulling                   pod/selector-demo                         Pulling image "nginx:latest"
+6m40s       Normal    Pulled                    pod/selector-demo                         Successfully pulled image "nginx:latest" in 1.625s (1m6.546s including waiting). Image size: 160931444 bytes.
+6m40s       Normal    Created                   pod/selector-demo                         Created container: nginx
+6m40s       Normal    Started                   pod/selector-demo                         Started container nginx
+4m51s       Normal    TaintManagerEviction      pod/selector-demo                         Marking for deletion Pod default/selector-demo
+4m47s       Normal    Killing                   pod/selector-demo                         Stopping container nginx
+9m20s       Normal    Pulling                   pod/static-pinned                         Pulling image "nginx:latest"
+6m42s       Normal    Pulled                    pod/static-pinned                         Successfully pulled image "nginx:latest" in 1.628s (2m38.406s including waiting). Image size: 160931444 bytes.
+6m42s       Normal    Created                   pod/static-pinned                         Created container: nginx
+6m42s       Normal    Started                   pod/static-pinned                         Started container nginx
+4m51s       Normal    TaintManagerEviction      pod/static-pinned                         Marking for deletion Pod default/static-pinned
+4m48s       Normal    Killing                   pod/static-pinned                         Stopping container nginx
+10m         Normal    SandboxChanged            pod/webapp-6d67d7674d-7ngwj               Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/webapp-6d67d7674d-7ngwj               Pulling image "hashicorp/http-echo"
+6m57s       Normal    Pulled                    pod/webapp-6d67d7674d-7ngwj               Successfully pulled image "hashicorp/http-echo" in 1.691s (3m33.227s including waiting). Image size: 8792142 bytes.
+6m57s       Normal    Created                   pod/webapp-6d67d7674d-7ngwj               Created container: webapp
+6m57s       Normal    Started                   pod/webapp-6d67d7674d-7ngwj               Started container webapp
+4m51s       Normal    TaintManagerEviction      pod/webapp-6d67d7674d-7ngwj               Marking for deletion Pod default/webapp-6d67d7674d-7ngwj
+4m49s       Normal    Killing                   pod/webapp-6d67d7674d-7ngwj               Stopping container webapp
+4m49s       Warning   FailedScheduling          pod/webapp-6d67d7674d-f9pgp               0/1 nodes are available: 1 node(s) had untolerated taint {evict: now}. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+4m49s       Normal    SuccessfulCreate          replicaset/webapp-6d67d7674d              Created pod: webapp-6d67d7674d-f9pgp
+4m48s       Warning   FailedScheduling          pod/webapp-configured-746c68bb49-6zrms    0/1 nodes are available: 1 node(s) had untolerated taint {evict: now}. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+14d         Normal    Pulling                   pod/webapp-configured-746c68bb49-9cx5z    Pulling image "busybox"
+14d         Normal    Created                   pod/webapp-configured-746c68bb49-9cx5z    Created container: webapp
+14d         Normal    Started                   pod/webapp-configured-746c68bb49-9cx5z    Started container webapp
+14d         Normal    Pulled                    pod/webapp-configured-746c68bb49-9cx5z    Successfully pulled image "busybox" in 1.808s (1.808s including waiting). Image size: 4425286 bytes.
+10m         Normal    SandboxChanged            pod/webapp-configured-746c68bb49-9cx5z    Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/webapp-configured-746c68bb49-9cx5z    Pulling image "busybox"
+6m47s       Normal    Pulled                    pod/webapp-configured-746c68bb49-9cx5z    Successfully pulled image "busybox" in 1.622s (3m43.078s including waiting). Image size: 4421262 bytes.
+6m47s       Normal    Created                   pod/webapp-configured-746c68bb49-9cx5z    Created container: webapp
+6m47s       Normal    Started                   pod/webapp-configured-746c68bb49-9cx5z    Started container webapp
+4m51s       Normal    TaintManagerEviction      pod/webapp-configured-746c68bb49-9cx5z    Marking for deletion Pod default/webapp-configured-746c68bb49-9cx5z
+4m49s       Normal    Killing                   pod/webapp-configured-746c68bb49-9cx5z    Stopping container webapp
+14d         Normal    Pulling                   pod/webapp-configured-746c68bb49-jfs78    Pulling image "busybox"
+14d         Normal    Created                   pod/webapp-configured-746c68bb49-jfs78    Created container: webapp
+14d         Normal    Started                   pod/webapp-configured-746c68bb49-jfs78    Started container webapp
+14d         Normal    Pulled                    pod/webapp-configured-746c68bb49-jfs78    Successfully pulled image "busybox" in 1.654s (1.654s including waiting). Image size: 4425286 bytes.
+10m         Normal    SandboxChanged            pod/webapp-configured-746c68bb49-jfs78    Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/webapp-configured-746c68bb49-jfs78    Pulling image "busybox"
+7m          Normal    Pulled                    pod/webapp-configured-746c68bb49-jfs78    Successfully pulled image "busybox" in 1.722s (3m29.869s including waiting). Image size: 4421262 bytes.
+7m          Normal    Created                   pod/webapp-configured-746c68bb49-jfs78    Created container: webapp
+7m          Normal    Started                   pod/webapp-configured-746c68bb49-jfs78    Started container webapp
+4m51s       Normal    TaintManagerEviction      pod/webapp-configured-746c68bb49-jfs78    Marking for deletion Pod default/webapp-configured-746c68bb49-jfs78
+4m48s       Normal    Killing                   pod/webapp-configured-746c68bb49-jfs78    Stopping container webapp
+4m49s       Warning   FailedScheduling          pod/webapp-configured-746c68bb49-mq2sp    0/1 nodes are available: 1 node(s) had untolerated taint {evict: now}. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+14d         Normal    Pulling                   pod/webapp-configured-746c68bb49-pmxtl    Pulling image "busybox"
+14d         Normal    Created                   pod/webapp-configured-746c68bb49-pmxtl    Created container: webapp
+14d         Normal    Started                   pod/webapp-configured-746c68bb49-pmxtl    Started container webapp
+14d         Normal    Pulled                    pod/webapp-configured-746c68bb49-pmxtl    Successfully pulled image "busybox" in 1.632s (2.259s including waiting). Image size: 4425286 bytes.
+10m         Normal    SandboxChanged            pod/webapp-configured-746c68bb49-pmxtl    Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                   pod/webapp-configured-746c68bb49-pmxtl    Pulling image "busybox"
+6m52s       Normal    Pulled                    pod/webapp-configured-746c68bb49-pmxtl    Successfully pulled image "busybox" in 1.682s (3m38.108s including waiting). Image size: 4421262 bytes.
+6m52s       Normal    Created                   pod/webapp-configured-746c68bb49-pmxtl    Created container: webapp
+6m52s       Normal    Started                   pod/webapp-configured-746c68bb49-pmxtl    Started container webapp
+4m51s       Normal    TaintManagerEviction      pod/webapp-configured-746c68bb49-pmxtl    Marking for deletion Pod default/webapp-configured-746c68bb49-pmxtl
+4m48s       Normal    Killing                   pod/webapp-configured-746c68bb49-pmxtl    Stopping container webapp
+4m48s       Warning   FailedScheduling          pod/webapp-configured-746c68bb49-wt4t9    0/1 nodes are available: 1 node(s) had untolerated taint {evict: now}. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+4m49s       Normal    SuccessfulCreate          replicaset/webapp-configured-746c68bb49   Created pod: webapp-configured-746c68bb49-mq2sp
+4m48s       Normal    SuccessfulCreate          replicaset/webapp-configured-746c68bb49   Created pod: webapp-configured-746c68bb49-6zrms
+4m48s       Normal    SuccessfulCreate          replicaset/webapp-configured-746c68bb49   Created pod: webapp-configured-746c68bb49-wt4t9
+5m23s       Normal    Scheduled                 pod/with-toleration                       Successfully assigned default/with-toleration to minikube
+5m23s       Normal    Pulling                   pod/with-toleration                       Pulling image "nginx"
+5m21s       Normal    Pulled                    pod/with-toleration                       Successfully pulled image "nginx" in 1.797s (1.797s including waiting). Image size: 160931444 bytes.
+5m21s       Normal    Created                   pod/with-toleration                       Created container: app
+5m21s       Normal    Started                   pod/with-toleration                       Started container app
+4m51s       Normal    TaintManagerEviction      pod/with-toleration                       Marking for deletion Pod default/with-toleration
+4m48s       Normal    Killing                   pod/with-toleration                       Stopping container app
+
+--- Task 5: QoS Classes Verification ---
+admin-c77f68944-9ftgc	BestEffort
+affinity-demo	BestEffort
+api-59c768db8f-62j2b	BestEffort
+besteffort-pod	BestEffort
+burstable-pod	Burstable
+guaranteed-pod	Guaranteed
+pending-selector	BestEffort
+selector-demo	BestEffort
+webapp-6d67d7674d-f9pgp	BestEffort
+webapp-configured-746c68bb49-6zrms	BestEffort
+webapp-configured-746c68bb49-mq2sp	BestEffort
+webapp-configured-746c68bb49-wt4t9	BestEffort
+with-toleration	BestEffort
+
+--- Task 7: Static Pod Proof ---
+static-nginx-minikube                1/1     Running   0          45s     10.244.0.141   minikube   <none>           <none>
